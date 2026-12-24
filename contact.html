@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | Savora</title>
+
+    <link rel="stylesheet" href="css/contact.css">
+    <script src="js/contact.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">SAVORA<span>.</span></a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="apropos.html">About</a></li>
+                <li><a href="service.html">Menu</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- MAIN -->
+    <main>
+
+        <!-- CONTACT HERO -->
+        <section class="contact-hero">
+
+            <div class="contact-hero-content">
+
+                <p class="subtitle">GET IN TOUCH</p>
+
+                <h1>We'd Love to Hear From You</h1>
+
+                <p>
+                    Have a question or want to share your experience?
+                    Feel free to contact us.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT INFORMATION -->
+        <section class="contact-info">
+
+            <p class="section-label">CONTACT SAVORA</p>
+
+            <h2>Let's Stay Connected</h2>
+
+            <div class="contact-info-container">
+
+                <article class="contact-info-item">
+                    <h3>Our Location</h3>
+                    <p>Manouba, Tunisia</p>
+                </article>
+
+                <article class="contact-info-item">
+                    <h3>Email</h3>
+                    <p>
+                        <a href="mailto:contact@savora.com">
+                            contact@savora.com
+                        </a>
+                    </p>
+                </article>
+
+                <article class="contact-info-item">
+                    <h3>Phone</h3>
+                    <p>
+                        <a href="tel:+21600000000">
+                            +216 00 000 000
+                        </a>
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT FORM -->
+        <section class="contact-form-section" id="contact-form">
+
+            <p class="section-label">SEND US A MESSAGE</p>
+
+            <h2>Contact Form</h2>
+
+            <p>
+                Complete the form below and share your message with us.
+            </p>
+
+            <form id="formContact" novalidate>
+
+                <!-- NAME -->
+                <div class="form-group">
+                    <label for="nom">Last Name</label>
+                    <input
+                        type="text"
+                        id="nom"
+                        placeholder="Enter your last name"
+                        required
+                    >
+                    <span id="erreurNom"></span>
+                </div>
+
+                <!-- FIRST NAME -->
+                <div class="form-group">
+                    <label for="prenom">First Name</label>
+                    <input
+                        type="text"
+                        id="prenom"
+                        placeholder="Enter your first name"
+                        required
+                    >
+                    <span id="erreurPrenom"></span>
+                </div>
+
+                <!-- EMAIL -->
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="example@email.com"
+                        required
+                    >
+                    <span id="erreurEmail"></span>
+                </div>
+
+                <!-- PHONE -->
+                <div class="form-group">
+                    <label for="telephone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="telephone"
+                        placeholder="Enter your 8-digit phone number"
+                        required
+                    >
+                    <span id="erreurTelephone"></span>
+                </div>
+
+                <!-- DATE OF BIRTH -->
+                <div class="form-group">
+                    <label for="date">Date of Birth</label>
+                    <input
+                        type="date"
+                        id="date"
+                        required
+                    >
+                    <span id="erreurDate"></span>
+                </div>
+
+                <!-- NUMBER OF GUESTS -->
+                <div class="form-group">
+                    <label for="nombre">Number of Guests (Optional)</label>
+                    <input
+                        type="number"
+                        id="nombre"
+                        min="1"
+                        placeholder="Number of guests"
+                    >
+                </div>
+
+                <!-- GENDER -->
+                <div class="form-group">
+
+                    <label>Gender</label>
+
+                    <div class="form-options">
+
+                        <label>
+                            <input type="radio" name="genre" value="Male">
+                            Male
+                        </label>
+
+                        <label>
+                            <input type="radio" name="genre" value="Female">
+                            Female
+                        </label>
+
+                    </div>
+
+                    <span id="erreurGenre"></span>
+
+                </div>
+
+                <!-- INTERESTS -->
+                <div class="form-group">
+
+                    <label>Interests</label>
+
+                    <div class="form-options">
+
+                        <label>
+                            <input type="checkbox" name="interets" value="Food">
+                            Food
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="interets" value="Culture">
+                            Culture
+                        </label>
+
+                        <label>
+                            <input type="checkbox" name="interets" value="Events">
+                            Events
+                        </label>
+
+                    </div>
+
+                    <span id="erreurInterets"></span>
+
+                </div>
+
+                <!-- MESSAGE -->
+                <div class="form-group">
+
+                    <label for="message">Your Message</label>
+
+                    <textarea
+                        id="message"
+                        rows="5"
+                        placeholder="Write your message here..."
+                        required
+                    ></textarea>
+
+                    <span id="erreurMessage"></span>
+
+                </div>
+
+                <!-- SUBMIT -->
+                <button type="submit">Send Message</button>
+
+            </form>
+
+        </section>
+
+
+        <!-- RESULTS TABLE -->
+        <section class="contact-table-section">
+
+            <h2>Submitted Messages</h2>
+
+            <div class="table-container">
+
+                <table id="tableResultats">
+
+                    <thead>
+                        <tr>
+                            <th>Last Name</th>
+                            <th>First Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Date of Birth</th>
+                            <th>Guests</th>
+                            <th>Gender</th>
+                            <th>Interests</th>
+                            <th>Message</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Savora. A World of Flavours.</p>
+    </footer>
+
+</body>
+</html>

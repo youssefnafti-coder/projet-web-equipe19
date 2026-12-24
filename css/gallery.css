@@ -1,0 +1,404 @@
+/* ================================= */
+/*          GENERAL SETTINGS         */
+/* ================================= */
+
+:root {
+    --green: #263B35;
+    --beige: #E9DDC9;
+    --terracotta: #B8754D;
+    --cream: #FAF7F0;
+    --dark: #292929;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--cream);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+
+/* ================================= */
+/*              HEADER               */
+/* ================================= */
+
+header {
+    background-color: #FFFFFF;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 30px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--green);
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--terracotta);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--green);
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--terracotta);
+}
+
+.nav-links a:focus {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 5px;
+}
+
+
+/* ================================= */
+/*           GALLERY HERO            */
+/* ================================= */
+
+.gallery-hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(20, 35, 29, 0.85),
+            rgba(20, 35, 29, 0.25)
+        ),
+        url("../images/interface/Restaurant méditerranéen Savora, ambiance chaleureuse.png");
+
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.gallery-hero-content {
+    max-width: 600px;
+    animation: appear 1s ease;
+}
+
+.gallery-hero .subtitle {
+    color: var(--terracotta);
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.gallery-hero h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.gallery-hero-content > p:last-child {
+    font-size: 17px;
+    max-width: 500px;
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .gallery-hero h1 {
+        font-size: 42px;
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery-hero {
+        min-height: 480px;
+        padding: 50px 7%;
+    }
+
+    .gallery-hero h1 {
+        font-size: 34px;
+    }
+}
+
+
+/* ================================= */
+/*           FOOD GALLERY            */
+/* ================================= */
+
+.food-gallery {
+    padding: 85px 30px;
+    text-align: center;
+}
+
+.section-label {
+    color: var(--terracotta);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.food-gallery h2,
+.video-content h2 {
+    color: var(--green);
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.gallery-description {
+    max-width: 650px;
+    margin: 0 auto 45px;
+    color: #666;
+    font-size: 16px;
+}
+
+
+/* ================================= */
+/*            GALLERY GRID           */
+/* ================================= */
+
+.gallery-container {
+    max-width: 1150px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.gallery-item {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+    border-radius: 12px;
+
+    background-color: var(--beige);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+
+    transition: transform 0.5s ease;
+}
+
+.gallery-item figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    padding: 18px;
+
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+    text-align: center;
+
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.8)
+    );
+}
+
+.gallery-item:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+
+/* ================================= */
+/*            VIDEO SECTION          */
+/* ================================= */
+
+.gallery-video {
+    background-color: var(--beige);
+    padding: 85px 30px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+.video-content {
+    max-width: 700px;
+    margin-bottom: 35px;
+}
+
+.video-content p:last-child {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.video-container {
+    width: 100%;
+    max-width: 850px;
+    overflow: hidden;
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.video-container video {
+    width: 100%;
+    display: block;
+    background-color: var(--green);
+}
+
+
+/* ================================= */
+/*               FOOTER              */
+/* ================================= */
+
+footer {
+    background-color: var(--green);
+    color: var(--cream);
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 14px;
+}
+
+
+/* ================================= */
+/*          TABLET RESPONSIVE        */
+/* ================================= */
+
+@media screen and (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .gallery-hero h1 {
+        font-size: 38px;
+    }
+
+    .gallery-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .gallery-item {
+        height: 250px;
+    }
+
+    .food-gallery h2,
+    .video-content h2 {
+        font-size: 30px;
+    }
+}
+
+
+/* ================================= */
+/*          MOBILE RESPONSIVE        */
+/* ================================= */
+
+@media screen and (max-width: 480px) {
+
+    .navbar {
+        padding: 15px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .gallery-hero {
+        min-height: 320px;
+    }
+
+    .gallery-hero h1 {
+        font-size: 30px;
+    }
+
+    .gallery-hero-content > p:last-child {
+        font-size: 14px;
+    }
+
+    .food-gallery,
+    .gallery-video {
+        padding: 60px 18px;
+    }
+
+    .gallery-container {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item {
+        height: 260px;
+    }
+
+    .food-gallery h2,
+    .video-content h2 {
+        font-size: 26px;
+    }
+
+    .gallery-description {
+        font-size: 14px;
+    }
+}
